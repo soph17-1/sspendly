@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Spendly architecture
+- Keep the financial schema, validation, and calculations in `src/features/spendly/model.ts` so every screen and backup uses identical rules.
+- Mount one shared local-data provider in the root; read browser storage only after hydration and isolate demo state from saved personal data to prevent sample contamination.
+- Use leaf routes for each financial section and a shared app shell for consistent navigation and month selection.
+- Define all visual roles in the global design system, including chart colors and the brand mark, to keep themes consistent.
