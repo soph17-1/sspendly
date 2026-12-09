@@ -14,50 +14,13 @@ export type Database = {
   }
   public: {
     Tables: {
-      finances: {
-        Row: {
-          data: NonNullable<Json>
-          updated_at: string
-          user_id: string
-        }
-        ComputedFields: never
-        Insert: {
-          data: NonNullable<Json>
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          data?: NonNullable<Json>
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      profiles: {
-        Row: {
-          created_at: string
-          id: string
-          username: string
-        }
-        ComputedFields: never
-        Insert: {
-          created_at?: string
-          id: string
-          username: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          username?: string
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      username_taken: { Args: { name: string }; Returns: boolean }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never
