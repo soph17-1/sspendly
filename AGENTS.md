@@ -34,3 +34,4 @@ use the editor.
 - Mount one shared local-data provider in the root; read browser storage only after hydration and isolate demo state from saved personal data to prevent sample contamination.
 - Use leaf routes for each financial section and a shared app shell for consistent navigation and month selection.
 - Define all visual roles in the global design system, including chart colors and the brand mark, to keep themes consistent.
+- Signed-in finances live in the `finances` table as one validated JSON document per user (same `backupSchema`); guest data stays in localStorage and account data is never written there, so shared devices don't leak data after sign-out.
