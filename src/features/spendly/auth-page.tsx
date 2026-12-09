@@ -55,12 +55,12 @@ export function AuthPage() {
     }
   }
   return <div className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
-    <div className="w-full max-w-sm">
-      <div className="mb-8 flex justify-center"><Link to="/"><Brand /></Link></div>
-      <section className="panel">
-        <h1 className="text-xl font-bold">{mode === 'signin' ? 'Welcome back' : 'Create your profile'}</h1>
-        <p className="mt-1 text-xs text-muted-foreground">{mode === 'signin' ? 'Sign in to pick up right where you left off.' : 'Your finances will be saved to your account for next time.'}</p>
-        <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
+    <div className="w-full max-w-md">
+      <section className="panel p-8 sm:p-10">
+        <div className="flex justify-center"><Link to="/"><Brand /></Link></div>
+        <h1 className="mt-7 text-center text-2xl font-bold">{mode === 'signin' ? 'Welcome back' : 'Create your profile'}</h1>
+        <p className="mt-2 text-center text-sm text-muted-foreground">{mode === 'signin' ? 'Sign in to pick up right where you left off.' : 'Your finances will be saved to your account for next time.'}</p>
+        <form onSubmit={submit} className="mt-7 space-y-4" noValidate>
           {mode === 'signup' && <div className="space-y-1.5"><Label htmlFor="username">Username</Label><Input id="username" autoComplete="username" value={form.username} onChange={set('username')} /></div>}
           <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input id="email" type="email" autoComplete="email" value={form.email} onChange={set('email')} /></div>
           <div className="space-y-1.5"><Label htmlFor="password">Password</Label><Input id="password" type="password" autoComplete={mode === 'signin' ? 'current-password' : 'new-password'} value={form.password} onChange={set('password')} /></div>
@@ -68,8 +68,8 @@ export function AuthPage() {
           {message && <p role="status" className="text-xs text-primary">{message}</p>}
           <Button type="submit" className="w-full" disabled={busy}>{busy ? 'Please wait…' : mode === 'signin' ? 'Sign in' : 'Create account'}</Button>
         </form>
-        {mode === 'signin' && <p className="mt-3 text-center"><button type="button" className="text-xs text-muted-foreground underline" onClick={forgot}>Forgot password?</button></p>}
-        <p className="mt-5 text-center text-xs text-muted-foreground">{mode === 'signin' ? 'New to Spendly?' : 'Already have a profile?'} <button type="button" className="font-semibold text-primary" onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setError(''); }}>{mode === 'signin' ? 'Create an account' : 'Sign in'}</button></p>
+        {mode === 'signin' && <p className="mt-4 text-center"><button type="button" className="text-sm text-muted-foreground underline" onClick={forgot}>Forgot password?</button></p>}
+        <p className="mt-6 text-center text-sm text-muted-foreground">{mode === 'signin' ? 'New to Spendly?' : 'Already have a profile?'} <button type="button" className="font-semibold text-primary" onClick={() => { setMode(mode === 'signin' ? 'signup' : 'signin'); setError(''); }}>{mode === 'signin' ? 'Create an account' : 'Sign in'}</button></p>
       </section>
       <p className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-muted-foreground"><LockKeyhole className="size-3" />Only you can see your saved finances.</p>
       <p className="mt-2 text-center"><Link to="/" className="text-xs text-muted-foreground underline">Continue without an account</Link></p>

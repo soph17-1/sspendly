@@ -8,7 +8,7 @@ import { monthLabel, shiftMonth, money, type Transaction } from './model';
 
 export type Section = 'Dashboard' | 'Transactions' | 'Budgets' | 'Analytics' | 'Savings goals' | 'Settings';
 const navigation = [ { name: 'Dashboard', path: '/', icon: LayoutDashboard }, { name: 'Transactions', path: '/transactions', icon: ArrowDownLeft }, { name: 'Budgets', path: '/budgets', icon: Wallet }, { name: 'Analytics', path: '/analytics', icon: BarChart3 }, { name: 'Savings goals', path: '/goals', icon: Target }, { name: 'Settings', path: '/settings', icon: Settings } ] as const;
-export function Brand() { return <div className="wordmark"><svg className="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" opacity=".12"/><path d="M27 12H19c-5 0-8 3-8 6s3 5 7 5h4c3 0 5 2 5 4s-2 4-5 4H13M27 12v5M13 31v-5" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/></svg><span>spendly<span className="text-primary">.</span></span></div>; }
+export function Brand() { return <div className="wordmark"><svg className="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="currentColor" opacity=".12"/><path d="M27 12H19c-5 0-8 3-8 6s3 5 7 5h4c3 0 5 2 5 4s-2 4-5 4H13M27 12v5M13 31v-5" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round"/></svg><span>spendly</span></div>; }
 export function AppShell({ section, children }: { section: Section; children: ReactNode }) {
   const { data, demo, exitDemo, startDemo, storageError, month, ready, user, username, signOut } = useFinance();
   const [menuOpen, setMenuOpen] = useState(false);
