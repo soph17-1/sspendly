@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Spendly architecture
+- Keep the app's required Supabase schema contract in `src/features/spendly/backend.ts` and reuse the generated client's session; generated introspection types may be empty during external-backend setup and must not be overwritten or mistaken for installed tables.
 - Keep the financial schema, validation, and calculations in `src/features/spendly/model.ts` so every screen and backup uses identical rules.
 - Mount one shared local-data provider in the root; read browser storage only after hydration and isolate demo state from saved personal data to prevent sample contamination.
 - Use leaf routes for each financial section and a shared app shell for consistent navigation and month selection.

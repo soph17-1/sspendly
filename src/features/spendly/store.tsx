@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode, type Dispatch, type SetStateAction } from 'react';
 import type { User } from '@supabase/supabase-js';
-import { supabase } from '@/integrations/supabase/client';
+import { supabase } from './backend';
 import { backupSchema, demoData, emptyData, today, type FinanceData } from './model';
 
 const STORAGE_KEY = 'spendly-finances-v1';
