@@ -39,11 +39,9 @@ export function AuthPage() {
       const parsed = signUpSchema.safeParse(form);
       if (!parsed.success) return setError(parsed.error.issues[0]?.message ?? 'Check your details');
       setBusy(true);
-      const { data: taken } = await supabase.rpc('username_taken', { name: parsed.data.username });
-      if (taken) { setBusy(false); return setError('That username is already taken'); }
       const { data, error } = await supabase.auth.signUp({ email: parsed.data.email, password: parsed.data.password, options: { emailRedirectTo: window.location.origin, data: { username: parsed.data.username } } });
       setBusy(false);
-      if (error) return setError(error.message);
+      if (error) return setError(/database error/i.test(error.message) ? 'That username is unavailable. Please choose another one.' : error.message);
       if (!data.session) { setMessage('Almost there! Check your email to confirm your account, then sign in.'); setMode('signin'); }
     } else {
       const parsed = signInSchema.safeParse(form);

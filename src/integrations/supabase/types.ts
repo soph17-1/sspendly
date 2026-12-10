@@ -57,7 +57,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      username_taken: { Args: { name: string }; Returns: boolean }
+      [_ in never]: never
     }
     Enums: {
       [_ in never]: never

@@ -21,7 +21,7 @@ export type SpendlyDatabase = {
       };
     };
     Views: { [_ in never]: never };
-    Functions: { username_taken: { Args: { name: string }; Returns: boolean } };
+    Functions: { [_ in never]: never };
     Enums: { [_ in never]: never };
     CompositeTypes: { [_ in never]: never };
   };
